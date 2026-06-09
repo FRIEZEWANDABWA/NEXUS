@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { Users, Globe, Award, Target, Heart, Zap, TrendingUp, Shield } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import SEO from '../components/SEO'
+import Image from 'next/image'
 
 export default function About() {
   const stats = [
@@ -36,28 +38,28 @@ export default function About() {
 
   const team = [
     {
-      name: "Frieze Wandabwa",
+      name: "Brian Mwangi",
       role: "Founder & CEO",
-      bio: "10+ years in digital marketing and business development. Passionate about connecting African talent with global opportunities.",
+      bio: "10+ years in digital marketing and business development across East Africa.",
       expertise: ["Business Strategy", "Digital Marketing", "Team Leadership"]
     },
     {
-      name: "Cyrilla Chikamai",
-      role: "Co-Founder",
-      bio: "Strategic visionary with expertise in business operations and client relationship management.",
-      expertise: ["Business Operations", "Strategy", "Client Relations"]
+      name: "Aisha Kamau",
+      role: "Head of Design",
+      bio: "Award-winning designer with a passion for building brands that resonate with local audiences.",
+      expertise: ["Brand Design", "Visual Identity", "Creative Strategy"]
     },
     {
-      name: "Teddy Githiji",
-      role: "Head of Technology",
-      bio: "Full-stack developer and AI specialist with expertise in modern web technologies and automation solutions.",
+      name: "Kevin Otieno",
+      role: "Lead Developer",
+      bio: "Full-stack developer and AI specialist with expertise in building scalable platforms.",
       expertise: ["Web Development", "AI Integration", "System Architecture"]
     },
     {
-      name: "Anthony Murimi",
-      role: "Creative Designer",
-      bio: "Award-winning designer with 8+ years experience in branding, visual design, and creative strategy.",
-      expertise: ["Brand Design", "Visual Identity", "Creative Strategy"]
+      name: "Lydia Wanjiru",
+      role: "Marketing Director",
+      bio: "Digital strategist helping brands grow their presence across Kenya and beyond.",
+      expertise: ["Digital Strategy", "Social Media", "Content Marketing"]
     }
   ]
 
@@ -65,7 +67,7 @@ export default function About() {
     {
       year: "2020",
       title: "The Dream",
-      description: "Founded in the USA with a vision to create a premier global freelancing company connecting worldwide talent."
+      description: "Founded in Kenya with a vision to create a premier digital services company connecting East African talent."
     },
     {
       year: "2021",
@@ -91,6 +93,10 @@ export default function About() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-primary-900 transition-colors duration-300">
+      <SEO 
+        title="About Us | Nexus Smart Pack Ltd" 
+        description="Learn about our story, mission, and the team driving digital innovation in East Africa."
+      />
       <Header />
       
       {/* Hero Section */}
@@ -103,10 +109,10 @@ export default function About() {
             className="text-center"
           >
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              About <span className="text-accent-200">SmartSpark Services</span>
+              About <span className="text-accent-200">Nexus Smart Pack Ltd</span>
             </h1>
             <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto opacity-90">
-              Empowering businesses worldwide through global talent and innovative technology solutions
+              Empowering East African businesses through global talent and innovative technology solutions
             </p>
           </motion.div>
         </div>
@@ -137,11 +143,11 @@ export default function About() {
       </section>
 
       {/* Our Story */}
-      <section className="py-20 relative overflow-hidden bg-white dark:bg-primary-900 transition-colors duration-300">
-        <div className="absolute inset-0 opacity-45 dark:opacity-35">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/1.webp)' }}></div>
+      <section className="py-20 relative overflow-hidden bg-gray-50 dark:bg-primary-900 transition-colors duration-300">
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/1.webp" alt="Our story background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/75"></div>
+        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -152,19 +158,19 @@ export default function About() {
             >
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 transition-colors">Our Story</h2>
               <p className="text-lg text-gray-700 dark:text-gray-200 mb-6 transition-colors">
-                SmartSpark Services was born from a simple yet powerful vision: to bridge the gap between 
-                exceptional global talent and worldwide business opportunities. We recognized that talented 
-                professionals around the world were seeking meaningful opportunities to showcase their skills 
+                Nexus Smart Pack Ltd was born from a simple yet powerful vision: to bridge the gap between 
+                exceptional East African talent and worldwide business opportunities. We recognized that talented 
+                professionals in Kenya, Tanzania, Uganda, and Rwanda were seeking meaningful opportunities to showcase their skills 
                 on a global stage.
               </p>
               <p className="text-lg text-gray-700 dark:text-gray-200 mb-6 transition-colors">
                 What started as a small collective of freelancers has grown into a comprehensive digital 
-                services company that combines human creativity with cutting-edge AI technology. We're not 
-                just service providers – we're partners in your success, committed to delivering results 
+                services company that combines human creativity with cutting-edge AI technology. We&apos;re not 
+                just service providers – we&apos;re partners in your success, committed to delivering results 
                 that drive real business growth.
               </p>
               <p className="text-lg text-gray-700 dark:text-gray-200 transition-colors">
-                Today, we're proud to serve clients across 50+ countries, having completed over 500 projects 
+                Today, we&apos;re proud to serve clients across 50+ countries, having completed over 500 projects 
                 with a 98% client satisfaction rate. Our success is measured not just in numbers, but in the 
                 lasting relationships we build and the positive impact we create worldwide.
               </p>
@@ -198,10 +204,10 @@ export default function About() {
 
       {/* Our Values */}
       <section className="py-20 bg-gray-50 dark:bg-primary-800 relative overflow-hidden transition-colors duration-300">
-        <div className="absolute inset-0 opacity-40 dark:opacity-30">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/2.webp)' }}></div>
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/2.webp" alt="Our values background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-gray-50/75 dark:bg-primary-800/80"></div>
+        <div className="absolute inset-0 bg-gray-50/70 dark:bg-primary-800/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 transition-colors">Our Values</h2>
@@ -233,10 +239,10 @@ export default function About() {
 
       {/* Our Journey */}
       <section className="py-20 bg-white dark:bg-primary-900 relative overflow-hidden transition-colors duration-300">
-        <div className="absolute inset-0 opacity-45 dark:opacity-35">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/3.webp)' }}></div>
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/3.webp" alt="Our journey background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/75"></div>
+        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6 transition-colors">Our Journey</h2>
@@ -266,6 +272,24 @@ export default function About() {
                 <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary-600 rounded-full border-4 border-white dark:border-primary-800"></div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+      {/* Market Coverage Section */}
+      <section className="py-20 bg-primary-900 text-white border-t border-primary-800 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-['Sora'] text-accent-500">Expanding Our Footprint Across East Africa</h2>
+          <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+            We are proud to serve businesses and deliver cutting-edge digital solutions across the region.
+          </p>
+          <div className="flex flex-wrap justify-center gap-8 text-2xl md:text-3xl font-bold text-white">
+            <span className="flex items-center gap-2">Kenya 🇰🇪</span>
+            <span className="hidden md:block text-secondary-500">•</span>
+            <span className="flex items-center gap-2">Tanzania 🇹🇿</span>
+            <span className="hidden md:block text-secondary-500">•</span>
+            <span className="flex items-center gap-2">Uganda 🇺🇬</span>
+            <span className="hidden md:block text-secondary-500">•</span>
+            <span className="flex items-center gap-2">Rwanda 🇷🇼</span>
           </div>
         </div>
       </section>

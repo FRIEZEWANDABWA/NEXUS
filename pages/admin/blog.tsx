@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function BlogAdmin() {
   const [posts, setPosts] = useState<any[]>([]);
@@ -97,12 +98,12 @@ export default function BlogAdmin() {
     <div style={{padding: '20px', backgroundColor: 'white', minHeight: '100vh', color: 'black'}}>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
         <h1 style={{fontSize: '24px', fontWeight: 'bold'}}>🔐 Blog Management</h1>
-        <a 
+        <Link 
           href="/admin-secure" 
           style={{backgroundColor: '#6b7280', color: 'white', padding: '8px 16px', borderRadius: '4px', textDecoration: 'none'}}
         >
           ← Back to Admin
-        </a>
+        </Link>
       </div>
       
       <button 
@@ -234,7 +235,7 @@ export default function BlogAdmin() {
         
         {posts.length === 0 && (
           <div style={{textAlign: 'center', padding: '40px', color: '#6b7280'}}>
-            <p>No blog posts yet. Click "Add New Post" to create your first blog post!</p>
+            <p>No blog posts yet. Click &quot;Add New Post&quot; to create your first blog post!</p>
           </div>
         )}
       </div>

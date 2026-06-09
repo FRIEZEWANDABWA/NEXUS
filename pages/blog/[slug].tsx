@@ -135,7 +135,7 @@ export default function BlogPost() {
           >
             <h2 className="text-4xl font-bold mb-6">Ready to Get Started?</h2>
             <p className="text-xl mb-8 opacity-90">
-              Let's discuss how we can help transform your business with our services
+              Let&apos;s discuss how we can help transform your business with our services
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact" className="bg-accent-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-accent-600 transition-colors">

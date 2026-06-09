@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function ContactsAdmin() {
   const [contacts, setContacts] = useState<any[]>([]);
@@ -54,12 +55,12 @@ export default function ContactsAdmin() {
     <div style={{padding: '20px', backgroundColor: 'white', minHeight: '100vh', color: 'black'}}>
       <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px'}}>
         <h1 style={{fontSize: '24px', fontWeight: 'bold'}}>📧 Contact Submissions</h1>
-        <a 
+        <Link 
           href="/admin/blog" 
           style={{backgroundColor: '#6b7280', color: 'white', padding: '8px 16px', borderRadius: '4px', textDecoration: 'none'}}
         >
           Blog Admin
-        </a>
+        </Link>
       </div>
       
       <div style={{backgroundColor: '#f9fafb', borderRadius: '8px', padding: '20px'}}>

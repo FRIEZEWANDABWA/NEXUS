@@ -5,6 +5,8 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import SEO from '../components/SEO'
+import Image from 'next/image'
 
 export default function Contact() {
   const router = useRouter()
@@ -16,7 +18,7 @@ export default function Contact() {
     fullName: '',
     email: '',
     phone: '',
-    countryCode: '+1',
+    countryCode: '+254',
     
     // Step 2: Project Details
     serviceType: '',
@@ -144,7 +146,7 @@ export default function Contact() {
         localStorage.removeItem('contactFormData')
         // Reset form data
         const resetData = {
-          fullName: '', email: '', phone: '', countryCode: '+1',
+          fullName: '', email: '', phone: '', countryCode: '+254',
           serviceType: '', projectDescription: '', budgetRange: '', timeline: '', urgency: '',
           company: '', location: '', hasWorkedBefore: '', fileUpload: null, additionalNotes: ''
         }
@@ -228,7 +230,7 @@ export default function Contact() {
             </div>
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Thank You!</h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
-              Your quote request has been submitted successfully. We'll review your project details and get back to you within 24 hours with a detailed proposal.
+              Your quote request has been submitted successfully. We&apos;ll review your project details and get back to you within 24 hours with a detailed proposal.
             </p>
             <div className="space-y-4">
               <p className="text-gray-500 dark:text-gray-400">
@@ -237,15 +239,15 @@ export default function Contact() {
               <ul className="text-left text-gray-600 dark:text-gray-300 space-y-2 max-w-md mx-auto">
                 <li className="flex items-center">
                   <CheckCircle className="text-green-500 mr-2" size={16} />
-                  We'll review your requirements within 2-4 hours
+                  We&apos;ll review your requirements within 2-4 hours
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="text-green-500 mr-2" size={16} />
-                  You'll receive a detailed quote within 24 hours
+                  You&apos;ll receive a detailed quote within 24 hours
                 </li>
                 <li className="flex items-center">
                   <CheckCircle className="text-green-500 mr-2" size={16} />
-                  We'll schedule a free consultation call
+                  We&apos;ll schedule a free consultation call
                 </li>
               </ul>
             </div>
@@ -271,6 +273,10 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-primary-900 transition-colors duration-300">
+      <SEO 
+        title="Contact Us | Nexus Smart Pack Ltd" 
+        description="Get a custom quote for your web development, AI automation, or digital marketing project."
+      />
       <Header />
       
       {/* Hero Section */}
@@ -286,7 +292,7 @@ export default function Contact() {
               Get Your <span className="text-accent-200">Custom Quote</span>
             </h1>
             <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto opacity-90">
-              Tell us about your project and we'll provide a detailed proposal within 24 hours
+              Tell us about your project and we&apos;ll provide a detailed proposal within 24 hours
             </p>
             
             {/* Progress Steps */}
@@ -321,10 +327,10 @@ export default function Contact() {
 
       {/* Contact Form */}
       <section className="py-20 bg-gray-50 dark:bg-primary-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-40 dark:opacity-30">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/10.jpg)' }}></div>
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/10.jpg" alt="Contact background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-gray-50/75 dark:bg-primary-800/80"></div>
+        <div className="absolute inset-0 bg-gray-50/70 dark:bg-primary-800/70"></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -617,6 +623,13 @@ export default function Contact() {
                       placeholder="Any other information that might help us understand your project better..."
                     />
                   </div>
+                  
+                  <div className="bg-[#1D9E75]/10 border border-[#1D9E75] rounded-lg p-4 mt-6 text-center">
+                    <p className="text-[#1D9E75] font-medium flex justify-center items-center gap-2">
+                      <CheckCircle size={18} />
+                      Payment options include M-Pesa (Till 000000)
+                    </p>
+                  </div>
                 </motion.div>
               )}
 
@@ -675,7 +688,7 @@ export default function Contact() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">Other Ways to Connect</h2>
             <p className="text-xl text-gray-600 dark:text-gray-300">
-              Prefer a different approach? We're here to help
+              Prefer a different approach? We&apos;re here to help
             </p>
           </div>
 
@@ -693,7 +706,7 @@ export default function Contact() {
                 Get instant responses and quick answers to your questions
               </p>
               <button 
-                onClick={() => window.open('https://wa.me/16028863530', '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://wa.me/254700000000', '_blank', 'noopener,noreferrer')}
                 className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
               >
                 Start Chat
@@ -730,7 +743,7 @@ export default function Contact() {
                 Send us a detailed email with your project requirements
               </p>
               <a 
-                href="mailto:contact@smartsparkservices.com"
+                href="mailto:info@nexussmartpack.co.ke"
                 className="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors inline-block"
               >
                 Send Email

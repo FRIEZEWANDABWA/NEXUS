@@ -3,6 +3,8 @@ import { Users, Pen, Monitor, Video, Brain, Database, Globe, Clock, Shield, Awar
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import SEO from '../components/SEO'
+import Image from 'next/image'
 
 export default function Services() {
   const serviceCategories = [
@@ -14,7 +16,7 @@ export default function Services() {
         {
           name: "Web Development & Design",
           description: "Custom websites, e-commerce platforms, and web applications",
-          features: ["Personal websites", "Company websites", "E-commerce integration", "CMS development", "Performance optimization"],
+          features: ["Personal websites", "Company websites", "E-commerce & M-Pesa integration", "CMS development", "Performance optimization"],
         },
         {
           name: "AI & Automation Solutions",
@@ -28,8 +30,8 @@ export default function Services() {
         },
         {
           name: "Digital Marketing",
-          description: "Social media management, SEO, and online marketing campaigns",
-          features: ["Social media management", "SEO optimization", "Content marketing", "Ad campaign management"],
+          description: "Strategic digital marketing to grow your online presence across East Africa",
+          features: ["Social media management (TikTok, IG)", "Local SEO optimization", "Content marketing", "Regional Ad campaigns"],
         }
       ]
     }
@@ -38,8 +40,8 @@ export default function Services() {
   const whyChooseUs = [
     {
       icon: Globe,
-      title: "Global Talent Pool",
-      description: "Access to skilled professionals from across Africa and beyond"
+      title: "East African Talent Pool",
+      description: "Access to skilled professionals from Kenya, Tanzania, Uganda, and Rwanda"
     },
     {
       icon: Clock,
@@ -60,11 +62,17 @@ export default function Services() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-primary-900">
+      <SEO 
+        title="Our Services | Nexus Smart Pack Ltd" 
+        description="Explore our web development, AI automation, graphic design, and digital marketing services."
+      />
       <Header />
       
       {/* Hero Section */}
       <section className="pt-24 pb-16 bg-gradient-to-br from-primary-600 via-secondary-500 to-accent-500 text-white relative">
-        <div className="absolute inset-0 opacity-10 bg-cover bg-center" style={{ backgroundImage: 'url(/images/pages/1.jpg)' }}></div>
+        <div className="absolute inset-0 opacity-10">
+          <Image src="/images/pages/1.jpg" alt="Services background" fill className="object-cover object-center" />
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -76,7 +84,7 @@ export default function Services() {
               Professional <span className="text-accent-200">Freelance Services</span>
             </h1>
             <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto opacity-90">
-              Comprehensive digital solutions powered by African talent and cutting-edge technology
+              Comprehensive digital solutions powered by East African talent and cutting-edge technology
             </p>
 
           </motion.div>
@@ -84,11 +92,11 @@ export default function Services() {
       </section>
 
       {/* Core Services */}
-      <section id="core-services" className="py-20 bg-white dark:bg-primary-900 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-45 dark:opacity-35">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/5.webp)' }}></div>
+      <section id="core-services" className="py-20 bg-gray-50 dark:bg-primary-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/5.webp" alt="Core services background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/75"></div>
+        <div className="absolute inset-0 bg-white/70 dark:bg-primary-900/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="mb-20">
             <motion.div
@@ -118,7 +126,7 @@ export default function Services() {
                   <p className="text-gray-600 dark:text-gray-300 mb-6">{service.description}</p>
                   
                   <div className="mb-6">
-                    <h4 className="font-semibold mb-3 text-gray-800 dark:text-gray-200">What's Included:</h4>
+                    <h4 className="font-semibold mb-3 text-gray-800 dark:text-gray-200">What&apos;s Included:</h4>
                     <ul className="space-y-2">
                       {service.features.map((feature, idx) => (
                         <li key={idx} className="flex items-center text-sm text-gray-600 dark:text-gray-300">
@@ -143,15 +151,15 @@ export default function Services() {
 
       {/* Why Choose Us */}
       <section className="py-20 bg-gray-50 dark:bg-primary-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-40 dark:opacity-30">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/8.webp)' }}></div>
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/8.webp" alt="Why choose us background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-gray-50/75 dark:bg-primary-800/80"></div>
+        <div className="absolute inset-0 bg-gray-50/70 dark:bg-primary-800/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Why Choose Our Services?</h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              We combine global expertise with local talent to deliver exceptional results
+              We combine global expertise with local East African talent to deliver exceptional results
             </p>
           </div>
           
@@ -177,9 +185,11 @@ export default function Services() {
       </section>
 
       {/* Pricing Note Section */}
-      <section className="py-16 bg-gray-50 dark:bg-primary-800 relative">
-        <div className="absolute inset-0 opacity-30 dark:opacity-20" style={{ backgroundImage: 'url(/images/backgrounds/automation-bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
-        <div className="absolute inset-0 bg-gray-50/80 dark:bg-primary-800/85"></div>
+      <section className="py-16 bg-gray-50 dark:bg-primary-800 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-50 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/automation-bg.webp" alt="Pricing background" fill className="object-cover object-center" />
+        </div>
+        <div className="absolute inset-0 bg-gray-50/60 dark:bg-primary-800/60"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -190,7 +200,7 @@ export default function Services() {
           >
             <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Flexible Pricing for Every Project</h3>
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              We understand that every project is unique. That's why we offer customized pricing based on your specific requirements, timeline, and budget. Whether you're a startup or an established business, we have solutions that fit your needs.
+              We understand that every project is unique. That&apos;s why we offer customized pricing in KES based on your specific requirements, timeline, and budget. We accept various payment methods including M-Pesa, bank transfers, and cards. Whether you&apos;re a startup or an established business, we have solutions that fit your needs.
             </p>
             <div className="grid md:grid-cols-3 gap-4 text-sm">
               <div className="bg-primary-50 p-4 rounded-lg">
@@ -211,9 +221,11 @@ export default function Services() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-primary-700 to-secondary-600 text-white relative">
-        <div className="absolute inset-0 opacity-25 dark:opacity-15" style={{ backgroundImage: 'url(/images/backgrounds/chatbox-bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-700/90 to-secondary-600/90"></div>
+      <section className="py-20 bg-gradient-to-r from-primary-700 to-secondary-600 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-40 dark:opacity-30 mix-blend-overlay">
+          <Image src="/images/backgrounds/chatbox-bg.webp" alt="CTA background" fill className="object-cover object-center" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-700/80 to-secondary-600/80"></div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -226,10 +238,10 @@ export default function Services() {
               Join hundreds of satisfied clients who trust us with their projects
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/contact" className="bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+              <Link href="/contact" className="bg-white text-primary-700 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
                 Start Your Project
-              </a>
-              <a href="mailto:contact@smartsparkservices.com?subject=I wanna book an appointment" className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary-700 transition-colors">
+              </Link>
+              <a href="mailto:info@nexussmartpack.co.ke?subject=I wanna book an appointment" className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary-700 transition-colors">
                 Schedule Consultation
               </a>
             </div>

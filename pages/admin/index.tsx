@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Users, MessageSquare, FolderOpen, Settings } from 'lucide-react'
 import { useAuthGuard, logout } from '../../lib/auth-guard'
+import Link from 'next/link'
 
 export default function AdminDashboard() {
   const { isAuthenticated, loading } = useAuthGuard()
-  
-  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>
-  if (!isAuthenticated) return null
   const [stats, setStats] = useState({
     contacts: 0,
     projects: 0,
@@ -35,8 +33,13 @@ export default function AdminDashboard() {
       }
     }
 
-    fetchStats()
-  }, [])
+    if (isAuthenticated) {
+      fetchStats()
+    }
+  }, [isAuthenticated])
+
+  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>
+  if (!isAuthenticated) return null
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -88,15 +91,15 @@ export default function AdminDashboard() {
           <div className="bg-white p-6 rounded-lg shadow">
             <h2 className="text-xl font-bold mb-4">Quick Actions</h2>
             <div className="space-y-3">
-              <a href="/admin/contacts" className="block bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">
+              <Link href="/admin/contacts" className="block bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">
                 Manage Contacts
-              </a>
-              <a href="/admin/projects" className="block bg-green-600 text-white p-3 rounded-lg hover:bg-green-700">
+              </Link>
+              <Link href="/admin/projects" className="block bg-green-600 text-white p-3 rounded-lg hover:bg-green-700">
                 Manage Projects
-              </a>
-              <a href="/admin/services" className="block bg-purple-600 text-white p-3 rounded-lg hover:bg-purple-700">
+              </Link>
+              <Link href="/admin/services" className="block bg-purple-600 text-white p-3 rounded-lg hover:bg-purple-700">
                 Manage Services
-              </a>
+              </Link>
             </div>
           </div>
           

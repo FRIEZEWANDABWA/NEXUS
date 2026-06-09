@@ -38,7 +38,7 @@ export default function BlogIndex() {
             <div className="text-center py-12 bg-gray-50 dark:bg-primary-800 rounded-lg">
               <div className="text-6xl mb-4">📝</div>
               <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">Coming Soon!</h2>
-              <p className="text-gray-600 dark:text-gray-300">We're working on amazing content for you.</p>
+              <p className="text-gray-600 dark:text-gray-300">We&apos;re working on amazing content for you.</p>
             </div>
           ) : (
             <div className="space-y-8">

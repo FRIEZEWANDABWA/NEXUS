@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
-import { Zap, Globe, Users, Brain, Pen, Monitor, Video, Database, Star, ArrowRight, Phone, Mail, MapPin, CheckCircle, TrendingUp, Award, Shield, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Zap, Globe, Users, Brain, Pen, Monitor, Video, Database, Star, ArrowRight, Phone, Mail, MapPin, CheckCircle, TrendingUp, Award, Shield, ChevronLeft, ChevronRight, Map, Cpu } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Header from '../components/Header'
 import ChatBox from '../components/ChatBox'
 import Footer from '../components/Footer'
+import SEO from '../components/SEO'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 
 
@@ -82,9 +84,13 @@ function PortfolioCarousel({ items }: { items: PortfolioItem[] }) {
             >
               <div className="bg-white rounded-xl shadow-lg overflow-hidden h-full hover:shadow-xl transition-shadow group hover:-translate-y-1 duration-300">
                 <div className="h-48 bg-gray-200 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-cover bg-center" style={{ 
-                    backgroundImage: `url(/images/portfolio/${item.image})`
-                  }}></div>
+                  <Image
+                    src={`/images/portfolio/${item.image}`}
+                    alt={item.title}
+                    fill
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-br from-primary-900/60 to-primary-800/60"></div>
                 </div>
                 <div className="p-6">
@@ -92,7 +98,7 @@ function PortfolioCarousel({ items }: { items: PortfolioItem[] }) {
                   <h3 className="font-bold text-lg mb-2 text-primary-800">{item.title}</h3>
                   <p className="text-primary-700 text-sm mb-4">{item.description}</p>
                   <div className="bg-primary-100 p-3 rounded-lg italic text-sm text-primary-700 border-l-4 border-accent-500">
-                    "{item.feedback}"
+                    &quot;{item.feedback}&quot;
                   </div>
                 </div>
               </div>
@@ -175,7 +181,7 @@ export default function Home() {
       if (response.ok) {
         // Also create WhatsApp message
         const message = `Name: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`;
-        const whatsappUrl = `https://wa.me/16028511680?text=${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://wa.me/254700000000?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         
         setSubmitStatus('success');
@@ -214,7 +220,7 @@ export default function Home() {
     {
       icon: Globe,
       title: 'Digital Marketing',
-      description: 'Strategic digital marketing to grow your online presence.',
+      description: 'Grow your brand on platforms Kenyans actually use: TikTok, Instagram, Facebook, Google.',
       link: '/services/digital-marketing'
     }
   ]
@@ -266,80 +272,97 @@ export default function Home() {
 
   const testimonials = [
     {
-      name: 'Sarah Johnson',
-      company: 'TechStart Inc.',
-      text: 'SmartSpark Services transformed our content strategy. Their AI-driven approach combined with creative writing delivered exceptional results.',
+      name: 'Amara Okonkwo',
+      company: 'Savanna FinTech, Nairobi',
+      text: 'Nexus Smart Pack Ltd transformed our content strategy. Their AI-driven approach combined with creative writing delivered exceptional results.',
       rating: 5
     },
     {
-      name: 'Michael Chen',
-      company: 'Global Ventures',
+      name: 'David Muthoni',
+      company: 'GreenHarvest Agritech, Nakuru',
       text: 'The team\'s expertise in both technology and creativity is unmatched. They delivered our project ahead of schedule with outstanding quality.',
       rating: 5
     },
     {
-      name: 'Amara Okafor',
-      company: 'Innovation Hub',
-      text: 'Working with SmartSpark was a game-changer. Their African talent pool brought fresh perspectives to our global campaigns.',
+      name: 'Fatima Hassan',
+      company: 'Coastal Hospitality Group, Mombasa',
+      text: 'Working with Nexus Smart Pack was a game-changer. Their East African talent pool brought fresh perspectives to our global campaigns.',
       rating: 5
     }
   ]
 
   return (
     <div className="min-h-screen bg-white dark:bg-primary-900 text-gray-900 dark:text-white transition-colors duration-300">
+      <SEO />
       <Header />
       <ChatBox />
       
-      {/* Hero Section with Photo Slideshow */}
-      <section id="home" className="pt-16 relative overflow-hidden min-h-screen flex items-center bg-white dark:bg-primary-900">
-        {/* Photo Slideshow */}
-        {[1, 2, 3].map((num, index) => (
-          <div
-            key={num}
-            className={`absolute inset-0 transition-opacity duration-300 ${currentSlide === index ? 'opacity-100' : 'opacity-0'}`}
-            style={{ 
-              backgroundImage: currentSlide === index ? `url(/images/backgrounds/${num}.jpg)` : 'none',
-              backgroundPosition: 'center center',
-              backgroundSize: 'cover',
-              backgroundRepeat: 'no-repeat'
-            }}
-          />
-        ))}
-        <div className="absolute inset-0 bg-primary-900/40 dark:bg-primary-900/50"></div>
+      {/* Hero Section */}
+      <section id="home" className="pt-16 relative overflow-hidden min-h-screen flex items-center bg-secondary-50 dark:bg-primary-900 transition-colors duration-500">
+        {/* Animated Background Blobs */}
+        <motion.div 
+          animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, 30, 0] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-0 left-1/4 w-96 h-96 bg-accent-400 dark:bg-accent-600 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[128px] opacity-50 dark:opacity-30"
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.3, 1], x: [0, -50, 0], y: [0, 50, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute top-0 right-1/4 w-96 h-96 bg-secondary-400 dark:bg-secondary-600 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[128px] opacity-50 dark:opacity-30"
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.4, 1], x: [0, 30, 0], y: [0, -50, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+          className="absolute -bottom-32 left-1/2 w-96 h-96 bg-primary-400 dark:bg-primary-500 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[128px] opacity-50 dark:opacity-30"
+        />
+        
+        {/* Subtle Geometric Pattern Overlay */}
+        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
         
         {/* Hero Content */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-gray-900 dark:text-white w-full z-10">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full z-10">
           <div className="text-center">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight animate-fade-in">
-              Where AI and <span className="text-accent-500">Creativity</span> Ignite
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 max-w-4xl mx-auto opacity-90 px-2 animate-fade-in-delay">
-              We combine human creativity with cutting-edge technology to help businesses run smarter, faster, and more efficiently.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4 animate-fade-in-delay-2">
-              <Link href="/contact" className="bg-accent-500 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold hover:bg-accent-600 transition-all duration-200 inline-flex items-center justify-center shadow-lg w-full sm:w-auto hover:scale-105">
-                Get a Quote
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight font-['Sora'] text-primary-900 dark:text-white"
+            >
+              Where AI and Creativity Power <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-secondary-500">East Africa</span>
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-lg sm:text-xl md:text-2xl mb-8 max-w-4xl mx-auto text-gray-700 dark:text-gray-300 px-2 leading-relaxed"
+            >
+              Nairobi-based digital solutions for businesses across Kenya, Tanzania, Uganda & Rwanda — powered by cutting-edge AI.
+            </motion.p>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center px-4"
+            >
+              <Link href="/contact" className="bg-gradient-to-r from-accent-500 to-accent-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-accent-600 hover:to-accent-700 transition-all duration-300 inline-flex items-center justify-center shadow-lg hover:shadow-accent-500/30 w-full sm:w-auto hover:-translate-y-1">
+                Get a Free Quote
                 <ArrowRight className="ml-2" size={20} />
               </Link>
-              <Link href="/about" className="border-2 border-accent-500 text-accent-500 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold hover:bg-accent-500 hover:text-white transition-all duration-200 w-full sm:w-auto text-center hover:scale-105">
-                Learn More
+              <Link href="/portfolio" className="bg-white/50 dark:bg-primary-800/50 backdrop-blur-sm border-2 border-primary-900/10 dark:border-white/10 text-primary-900 dark:text-white px-8 py-4 rounded-xl font-semibold hover:bg-primary-900 hover:text-white dark:hover:bg-white dark:hover:text-primary-900 transition-all duration-300 w-full sm:w-auto text-center hover:-translate-y-1 shadow-lg">
+                See Our Work
               </Link>
-            </div>
+            </motion.div>
           </div>
-          
-
         </div>
       </section>
 
       {/* About Section */}
       <section id="about" className="py-20 bg-secondary-100 dark:bg-secondary-800 relative">
-        <div className="absolute inset-0 opacity-40 dark:opacity-40" style={{ backgroundImage: 'url(/images/backgrounds/about-bg.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
-        <div className="absolute inset-0 bg-white/60 dark:bg-transparent"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary-600 dark:text-primary-400 mb-6">About SmartSpark Services</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-primary-600 dark:text-primary-400 mb-6">About Nexus Smart Pack Ltd</h2>
             <p className="text-xl text-secondary-700 dark:text-secondary-300 max-w-3xl mx-auto">
-              We're a US-based remote freelancing company connecting global talent with worldwide opportunities, powered by cutting-edge AI innovation.
+              A Nairobi-based company connecting East African talent with global opportunities, powered by AI innovation.
             </p>
           </div>
           
@@ -349,16 +372,15 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-center bg-secondary-50 dark:bg-secondary-700 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden"
+              className="text-center bg-white dark:bg-primary-800 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden border border-gray-100 dark:border-primary-700"
             >
-              <div className="absolute inset-0 opacity-5 bg-cover bg-center" style={{ backgroundImage: 'url(/images/services/alex-knight-2EJCSULRwC8-unsplash.jpg)' }}></div>
               <div className="relative z-10">
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-accent-400 to-accent-500 flex items-center justify-center">
-                  <Globe className="text-secondary-50" size={48} />
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center shadow-md">
+                  <Map className="text-white" size={40} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-primary-600 dark:text-primary-400">Global Reach</h3>
-                <p className="text-secondary-700 dark:text-secondary-300">
-                  Serving clients worldwide with 24/7 support and seamless communication across time zones.
+                <h3 className="text-2xl font-bold mb-4 text-primary-900 dark:text-white">Regional Reach</h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Serving businesses across Kenya, Tanzania, Uganda & Rwanda with dedicated local support.
                 </p>
               </div>
             </motion.div>
@@ -368,16 +390,15 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-center bg-secondary-50 dark:bg-secondary-700 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden"
+              className="text-center bg-white dark:bg-primary-800 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden border border-gray-100 dark:border-primary-700"
             >
-              <div className="absolute inset-0 opacity-5 bg-cover bg-center" style={{ backgroundImage: 'url(/images/services/pexels-thisisengineering-3861958.jpg)' }}></div>
               <div className="relative z-10">
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-accent-500 to-primary-600 flex items-center justify-center">
-                  <Users className="text-secondary-50" size={48} />
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-secondary-400 to-secondary-600 flex items-center justify-center shadow-md">
+                  <Globe className="text-white" size={40} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-primary-600 dark:text-primary-400">Global Talent</h3>
-                <p className="text-secondary-700 dark:text-secondary-300">
-                  Leveraging the creativity, innovation, and diverse perspectives of skilled professionals worldwide.
+                <h3 className="text-2xl font-bold mb-4 text-primary-900 dark:text-white">Global Talent</h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Leveraging East Africa&apos;s top digital professionals for world-class results.
                 </p>
               </div>
             </motion.div>
@@ -387,19 +408,42 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
-              className="text-center bg-secondary-50 dark:bg-secondary-700 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden"
+              className="text-center bg-white dark:bg-primary-800 p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden border border-gray-100 dark:border-primary-700"
             >
-              <div className="absolute inset-0 opacity-5 bg-cover bg-center" style={{ backgroundImage: 'url(/images/services/adi-goldstein-EUsVwEOsblE-unsplash.jpg)' }}></div>
               <div className="relative z-10">
-                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center">
-                  <Brain className="text-accent-500" size={48} />
+                <div className="w-24 h-24 mx-auto mb-6 rounded-full overflow-hidden bg-gradient-to-br from-primary-600 to-primary-900 flex items-center justify-center shadow-md">
+                  <Cpu className="text-accent-500" size={40} />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-primary-600 dark:text-primary-400">AI Integration</h3>
-                <p className="text-secondary-700 dark:text-secondary-300">
-                  Combining human creativity with artificial intelligence to deliver superior results efficiently.
+                <h3 className="text-2xl font-bold mb-4 text-primary-900 dark:text-white">AI Integration</h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  Combining local creativity with artificial intelligence to deliver superior results efficiently.
                 </p>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+      
+      {/* Stats Bar */}
+      <section className="bg-primary-900 py-16 text-white border-y border-primary-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-accent-500 mb-2 font-['Sora']">50+</h3>
+              <p className="text-gray-300 font-medium uppercase tracking-wider text-sm">Projects</p>
+            </div>
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-secondary-500 mb-2 font-['Sora']">4</h3>
+              <p className="text-gray-300 font-medium uppercase tracking-wider text-sm">Countries</p>
+            </div>
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-accent-500 mb-2 font-['Sora']">24/7</h3>
+              <p className="text-gray-300 font-medium uppercase tracking-wider text-sm">Support</p>
+            </div>
+            <div>
+              <h3 className="text-4xl md:text-5xl font-bold text-secondary-500 mb-2 font-['Sora']">100%</h3>
+              <p className="text-gray-300 font-medium uppercase tracking-wider text-sm">Satisfaction</p>
+            </div>
           </div>
         </div>
       </section>
@@ -408,7 +452,9 @@ export default function Home() {
 
       {/* Services Section with Slider */}
       <section id="services" className="py-20 bg-white dark:bg-primary-700 text-gray-900 dark:text-white relative">
-        <div className="absolute inset-0 opacity-30 dark:opacity-15 bg-cover bg-center" style={{ backgroundImage: 'url(/images/backgrounds/automation-bg.webp)' }}></div>
+        <div className="absolute inset-0 opacity-40 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/automation-bg.webp" alt="Automation background" fill className="object-cover object-center" />
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-accent-500 mb-6">Our Services</h2>
@@ -438,10 +484,10 @@ export default function Home() {
 
       {/* Portfolio Section with Carousel */}
       <section id="portfolio" className="py-20 bg-gray-50 dark:bg-primary-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-40 dark:opacity-25">
-          <div className="w-full h-full bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/images/backgrounds/pexels-energepic-com-27411-313690.jpg)' }}></div>
+        <div className="absolute inset-0 opacity-60 dark:opacity-40 mix-blend-multiply dark:mix-blend-screen">
+          <Image src="/images/backgrounds/pexels-energepic-com-27411-313690.jpg" alt="Portfolio background" fill className="object-cover object-center" />
         </div>
-        <div className="absolute inset-0 bg-white/85 dark:bg-primary-800/75"></div>
+        <div className="absolute inset-0 bg-white/70 dark:bg-primary-800/70"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">Our Portfolio</h2>
@@ -457,15 +503,19 @@ export default function Home() {
 
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gray-100 dark:bg-primary-800 text-gray-900 dark:text-white relative">
-        <div className="absolute inset-0">
-          <div className="absolute left-0 top-0 w-1/2 h-full opacity-40 dark:opacity-40" style={{ backgroundImage: 'url(/images/contact-bg.webp)', backgroundSize: 'contain', backgroundPosition: 'center bottom', backgroundRepeat: 'no-repeat' }}></div>
-          <div className="absolute right-0 top-0 w-1/2 h-full opacity-40 dark:opacity-40" style={{ backgroundImage: 'url(/images/logo.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
+      <section id="contact" className="py-20 bg-gray-100 dark:bg-primary-800 text-gray-900 dark:text-white relative overflow-hidden">
+        <div className="absolute inset-0 mix-blend-multiply dark:mix-blend-screen">
+          <div className="absolute left-0 top-0 w-1/2 h-full opacity-60 dark:opacity-40">
+            <Image src="/images/contact-bg.webp" alt="Contact background" fill className="object-contain object-bottom" />
+          </div>
+          <div className="absolute right-0 top-0 w-1/2 h-full opacity-60 dark:opacity-40">
+            <Image src="/images/logo.webp" alt="Logo background" fill className="object-cover object-center" />
+          </div>
         </div>
-        <div className="absolute inset-0 bg-white/70 dark:bg-transparent"></div>
+        <div className="absolute inset-0 bg-gray-100/60 dark:bg-primary-800/60"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">Let's Work Together</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">Let&apos;s Work Together</h2>
             <p className="text-xl opacity-90 max-w-3xl mx-auto">
               Ready to transform your business with AI-powered creativity? Get in touch for a free consultation.
             </p>
@@ -477,16 +527,16 @@ export default function Home() {
               <div className="space-y-4">
                 <div className="flex items-center p-4 bg-secondary-50 dark:bg-secondary-700 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                   <Mail className="mr-4 text-accent-500" size={24} />
-                  <span className="text-secondary-800 dark:text-secondary-200">info@smartsparkservices.com</span>
+                  <span className="text-secondary-800 dark:text-secondary-200">info@nexussmartpack.co.ke</span>
                 </div>
                 <div className="flex items-center p-4 bg-secondary-50 dark:bg-secondary-700 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                   <Phone className="mr-4 text-accent-500" size={24} />
-                  <span className="text-secondary-800 dark:text-secondary-200">+1 (602) 851-1680</span>
+                  <span className="text-secondary-800 dark:text-secondary-200">+254 700 000 000</span>
                 </div>
                 <div className="flex items-center p-4 bg-secondary-50 dark:bg-secondary-700 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                   <MapPin className="mr-4 text-accent-500" size={24} />
                   <div className="text-secondary-800 dark:text-secondary-200">
-                    <div>Litchfield Park, AZ 85340</div>
+                    <div>Nairobi, Kenya</div>
                   </div>
                 </div>
                 <div className="flex items-center p-4 bg-secondary-50 dark:bg-secondary-700 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1">

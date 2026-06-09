@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle, Star, Clock, Award } from 'lucide-react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
+import Image from 'next/image'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 
@@ -335,7 +336,7 @@ export default function ServiceDetail() {
                 <div className="text-center p-4 bg-gray-50 dark:bg-primary-800 rounded-lg">
                   <Award className="mx-auto h-8 w-8 text-primary-600 mb-2" />
                   <div className="font-semibold text-gray-900 dark:text-white">Custom Quote</div>
-                  <div className="text-sm text-gray-600 dark:text-gray-300">Let's shape a package that's built around you</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-300">Let&apos;s shape a package that&apos;s built around you</div>
                 </div>
               </div>
             </motion.div>
@@ -345,12 +346,13 @@ export default function ServiceDetail() {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="relative"
+              className="relative h-96 w-full"
             >
-              <img
+              <Image
                 src={currentService.image}
                 alt={currentService.title}
-                className="w-full h-96 object-cover rounded-xl shadow-lg"
+                fill
+                className="object-cover rounded-xl shadow-lg"
               />
             </motion.div>
           </div>
@@ -367,7 +369,7 @@ export default function ServiceDetail() {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">What's Included</h3>
+              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">What&apos;s Included</h3>
               <div className="space-y-4">
                 {currentService.features.map((feature, index) => (
                   <div key={index} className="flex items-start">
@@ -439,7 +441,7 @@ export default function ServiceDetail() {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to Get Started?</h2>
             <p className="text-xl mb-8 opacity-90">
-              Let's discuss your project and create something amazing together
+              Let&apos;s discuss your project and create something amazing together
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href={`/contact?service=${service}`} className="bg-accent-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-accent-600 transition-colors inline-flex items-center justify-center">
